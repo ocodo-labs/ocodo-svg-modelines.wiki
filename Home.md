@@ -1,3 +1,7 @@
+# Ocodo SVG Modelines
+
+# Customization and Creating your own themes and variations...
+
 ## Single Style overrides
 
 If you want to change something, you can add a single style overrides to your `.emacs` / `.emacs.d/init.el`. 
