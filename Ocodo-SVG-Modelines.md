@@ -25,11 +25,11 @@ Simply copy a theme to a new filename, and update the occurrences of the theme's
 
 Like this ... 
 
-![](iedit-rename.gif)
+[![](iedit-rename.gif)](iedit-rename.gif)
 
 Then update the header info...
 
-![](set-header-info.gif)
+[![](set-header-info.gif)](set-header-info.gif)
 
 You can change the author to yourself (don't worry about adding email if you don't want to), and the version can be reset to _0.1.0_
 
