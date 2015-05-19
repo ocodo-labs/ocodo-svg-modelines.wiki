@@ -39,4 +39,4 @@ You must also add a dependency on `ocodo-svg-modelines`. Change the `Package-Req
 Package-Requires: ((svg-mode-line-themes "0") (ocodo-svg-modelines "0"))
 ```
 
-You should also add a note to the commentary, to say your theme extends from _ocodo-svg-modelines_.
+For GNU/GPL License purposes, you must also add a note to the commentary, saying your theme extends from _ocodo-svg-modelines_.
