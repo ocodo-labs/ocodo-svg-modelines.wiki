@@ -31,7 +31,7 @@ Then update the header info...
 
 ![](set-header-info.gif)
 
-You can change the author to yourself (don't worry about adding email if you don't want to), and the version can be reset, eg. to 0.1.0.
+You can change the author to yourself (don't worry about adding email if you don't want to), and the version can be reset to _0.1.0_
 
 You must also add a dependency on `ocodo-svg-modelines`. Change the `Package-Requires:` entry to:
 
