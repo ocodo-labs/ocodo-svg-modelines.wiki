@@ -1,6 +1,6 @@
 # Ocodo SVG Modelines
 
-#### Customizing and Creating your own themes and variations...
+Customizing and Creating your own themes and variations...
 
 ## Single Style overrides
 
