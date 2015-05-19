@@ -1,3 +1,3 @@
-### Table of Contents
+### Ocodo SVG Modelines Wiki
 
-[[Ocodo SVG Modelines]] Customization Guide
+[[Customization Guide|Ocodo SVG Modelines]]
