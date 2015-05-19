@@ -24,3 +24,5 @@ Of course, you can (and really I encourage you to do this!) completely modify a 
 Simply copy a theme to a new filename, and update the occurrences of the theme's name and prefix. Emacs **iEdit** is perfect for this, (read all about [iEdit here](https://www.masteringemacs.org/article/iedit-interactive-multi-occurrence-editing-in-your-buffer))
 
 Like this ... 
+
+![](iedit-rename.gif)
