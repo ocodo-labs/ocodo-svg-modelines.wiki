@@ -1,14 +1,14 @@
-## Style overrides
+## Single Style overrides
 
-Add style overrides to your `.emacs` / `.emacs.d/init.el`. 
+If you want to change something, you can add a single style overrides to your `.emacs` / `.emacs.d/init.el`. 
 
-For example, override a specific style of a theme you want to use:
+For example, override a specific style of a theme:
 
 ```
 (defun ocodo-mesh-aqua-buffer-name-style (widget)
   (list :font-weight "normal"
         :font-size "8pt" ;; Change font size to whatever you'd like.
-        :font-family "sans-serif"
+        :font-family "sans-serif" ;; or the Font Face
         :fill (if (smt/window-active-p) "#FFFFFF" "#666666"))) 
         ;; the (if) sets the active text color to white and inactive to mid-dark-grey
 ```
@@ -26,3 +26,8 @@ Simply copy a theme to a new filename, and update the occurrences of the theme's
 Like this ... 
 
 ![](iedit-rename.gif)
+
+Then update the header info...
+
+![](set-header-info.gif)
+
