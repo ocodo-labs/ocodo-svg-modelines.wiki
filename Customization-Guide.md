@@ -1,6 +1,6 @@
-## Single Style overrides
+## Simple Style overrides
 
-If you want to change something, you can add a single style overrides to your `.emacs` / `.emacs.d/init.el`. 
+If you want to change something, you can add a single style overrides to your `.emacs` / `.emacs.d/init.el`.
 
 For example, override a specific style of a theme:
 
@@ -9,13 +9,15 @@ For example, override a specific style of a theme:
   (list :font-weight "normal"
         :font-size "8pt" ;; Change font size to whatever you'd like.
         :font-family "sans-serif" ;; or the Font Face
-        :fill (if (smt/window-active-p) "#FFFFFF" "#666666"))) 
+        :fill (if (smt/window-active-p) "#FFFFFF" "#666666")))
         ;; the (if) sets the active text color to white and inactive to mid-dark-grey
 ```
 
 Conditional settings can be used on any attribute.  In the style definition above, `:fill` is different when the window is active or not.  We could set the `:font-size` relative to the emacs default size, if it changed, or perhaps if the text scale had changed. (I chose not to do this with my themes, but hey, go nuts!)
 
-Any attribute available to a SVG [`tspan`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/tspan) element is usable. 
+Any attribute available to a SVG [`tspan`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/tspan) element is usable.
+
+[![](custom-styles.gif)](custom-styles.gif)
 
 ## Modifying a theme
 
@@ -23,7 +25,7 @@ Of course, you can (and really I encourage you to do this!) completely modify a 
 
 Simply copy a theme to a new filename, and update the occurrences of the theme's name and prefix. Emacs **iEdit** is perfect for this, (read all about [iEdit here](https://www.masteringemacs.org/article/iedit-interactive-multi-occurrence-editing-in-your-buffer))
 
-Like this ... 
+Like this ...
 
 [![](iedit-rename.gif)](iedit-rename.gif)
 
