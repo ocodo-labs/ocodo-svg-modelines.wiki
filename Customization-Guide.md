@@ -1,3 +1,7 @@
+# Table of Contents
+
+- [Simple Style overrides](#Simple-Style-overrides)
+
 ## Simple Style overrides
 
 If you want to change something, you can add a single style overrides to your `.emacs` / `.emacs.d/init.el`.
