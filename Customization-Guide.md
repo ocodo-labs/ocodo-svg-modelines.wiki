@@ -19,15 +19,24 @@ For example, override a specific style of a theme:
 ```
 (defun ocodo-mesh-aqua-buffer-name-style (widget)
   (list :font-weight "normal"
-        :font-size "8pt" ;; Change font size to whatever you'd like.
-        :font-family "sans-serif" ;; or the Font Face
+        :font-size "8pt"
+        :font-family "sans-serif"
         :fill (if (smt/window-active-p) "#FFFFFF" "#666666")))
-        ;; the (if) sets the active text color to white and inactive to mid-dark-grey
 ```
 
-Conditional settings can be used on any attribute.  In the style definition above, `:fill` is different when the window is active or not.  We could set the `:font-size` relative to the emacs default size, if it changed, or perhaps if the text scale had changed. (I chose not to do this with my themes, but hey, go nuts!)
+Conditional settings can be used on any attribute.  
 
-Any attribute available to a SVG [`tspan`](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/tspan) element is usable.
+For example, as above, `:fill` is set when the window is active or not.
+
+```
+:fill (if (smt/window-active-p) "#FFFFFF" "#666666")
+```
+
+The `#FFFFFF` (white) is set when `smt/window-active-p` is **true** and `#666666` (mid-gray) is set when it's false.
+
+Experiment with conditions as you see fit.
+
+Any attribute available to a SVG [`tspan`][tspan] element is usable.
 
 [![](custom-styles.gif)](custom-styles.gif)
 
@@ -35,7 +44,7 @@ Any attribute available to a SVG [`tspan`](https://developer.mozilla.org/en-US/d
 
 Of course, you can (and really I encourage you to do this!) completely modify a theme to suit your own tastes.
 
-Simply copy a theme to a new filename, and update the occurrences of the theme's name and prefix. Emacs **iEdit** is perfect for this, (read all about [iEdit here](https://www.masteringemacs.org/article/iedit-interactive-multi-occurrence-editing-in-your-buffer))
+Simply copy a theme to a new filename, and update the occurrences of the theme's name and prefix. Emacs **iEdit** is perfect for this, (read all about [iEdit here][iedit-mastering-emacs])
 
 [![](iedit-rename.gif)](iedit-rename.gif)
 
@@ -65,12 +74,66 @@ Including a note in your `Commentary:` that your theme is extended from (or othe
 
 #### Theme
 
-TODO
+The main theme section is a collection of widgets (explained below) with styles applied to them, and rows.
+
+
 
 #### Styles
 
-TODO
+Styles are attribute lists, which allow you to apply font and color changes to a widget. We can also do some useful things with emacs lisp to make them change when different conditions apply.
 
+Here's a very simple style:
+
+```
+(defun my-theme-flakes-buffer-name-style (widget)
+  (list :font-weight "normal"
+        :font-size "8pt"
+        :font-family "sans-serif"
+        :fill (if (smt/window-active-p) "#FFFFFF" "#666666")))
+```
+
+`:font-weight` - is the equivalent of the [font-weight SVG style][font-weight].  It's used to set the boldness or lightness of the text.
+
+`:font-size` - is fairly obvious, it's used to set the size of the font. You can use any valid [SVG font-size value][font-size].
+
+`:font-family` - the font to use to render the text using this style.  Any font available on your system, should work, however, if you plan to share your theme, take care to either use globally available fonts, or supply fonts you want to use with your theme. (or explain how to get them.)  This attribute is the equivalent of [SVG font-family][font-family].
+
+`:fill` - for styles, [`fill`][fill] is the fill color of text to use, [`stroke-color`][stroke-color] is also available for you to experiment with.
+
+In the example above, we set the `fill` color conditionally, depending on the state of the current modeline window.  If it's active we set it to white (`#FFFFFF`) if it's inactive, we set it to mid-gray (`#666666`).  You should experiment with conditions as you see fit.  In a moment I'll explain a slightly more complex condition.
+
+Remember any attribute available to a SVG [`tspan`][tspan] element is usable.
+
+The following example is using a slightly more complex condition.  This style is used to show if the file is saved or not, it also needs to change depending if the modeline is in an active window or not.
+
+Let's look at the code.
+
+```
+(defun my-theme-flakes-dirty-style (widget)
+  (list :font-weight "normal"
+        :font-size "11pt"
+        :font-family "sans-serif"
+        :fill (if (and 
+
+                  ;; If our current buffer has a file name or can be saved...
+                  (or buffer-file-name buffer-offer-save) 
+
+                  ;; and the buffer is changed or modified in some way
+                  (buffer-modified-p))
+
+            ;; We say that it's dirty...                  
+
+                  (if (smt/window-active-p) ;; so if the window is active...
+                      "#FF6060" ;; set the color to a light red.
+                      "#763030") ;; but if it's inactive we set the color to a darker red. 
+
+            ;; Otherwise we say it's clean or untouched...
+
+                (if (smt/window-active-p) ;; so if the window is active...
+                    "#1F4F25" ;; set the color to a light green
+                    "#143519")))) ;; but if it's inactive we set the color to a darker green. 
+
+```
 #### Rows
 
 TODO
@@ -80,3 +143,13 @@ TODO
 TODO
 
 #### Other info
+
+[iedit-mastering-emacs]: https://www.masteringemacs.org/article/iedit-interactive-multi-occurrence-editing-in-your-buffer
+
+[tspan]: https://developer.mozilla.org/en-US/docs/Web/SVG/Element/tspan
+[text]: https://developer.mozilla.org/en-US/docs/Web/SVG/Element/text
+
+[font-weight]: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/font-weight
+[font-size]: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/font-size
+[font-family]: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/font-size
+[fill]: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/fill
