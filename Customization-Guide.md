@@ -2,6 +2,13 @@
 
 - [Simple Style overrides](#simple-style-overrides)
 - [Creating your own theme](#creating-your-own-theme)
+    - [Fix the package header](#fix-the-package-header)
+    - [Theme Sections](#theme-Sections)
+        - [Theme](#theme)
+        - [Styles](#styles)
+        - [Rows](#rows)
+        - [Widgets](#widgets) 
+        - [Other info](#other-info)
 
 ## Simple Style overrides
 
@@ -30,11 +37,15 @@ Of course, you can (and really I encourage you to do this!) completely modify a 
 
 Simply copy a theme to a new filename, and update the occurrences of the theme's name and prefix. Emacs **iEdit** is perfect for this, (read all about [iEdit here](https://www.masteringemacs.org/article/iedit-interactive-multi-occurrence-editing-in-your-buffer))
 
-Like this ...
-
 [![](iedit-rename.gif)](iedit-rename.gif)
 
-Then update the header info...
+In the screencast above, I've copied `ocodo-geometry-flakes-smt.el` and then used `iedit-mode` to rename all the occurrences of the theme prefix: `ocodo-geometry-flakes` and changed it to `custom-flakes-theme`
+
+You can easily use `M-< M-x query-replace` (or `M-< M-%`) to do the replace instead.
+
+### Fix the package header
+
+Even if you don't want to release the theme to other people, you should update the package header to make life easier for yourself when you want to install it in your own Emacs.
 
 [![](set-header-info.gif)](set-header-info.gif)
 
@@ -46,4 +57,24 @@ You must add a dependency on `ocodo-svg-modelines`. To do this, change the curre
 Package-Requires: ((svg-mode-line-themes "0") (ocodo-svg-modelines "0"))
 ```
 
-For GNU/GPL License purposes, you must also add a note to the commentary, saying your theme extends from _ocodo-svg-modelines_.
+Your **Commentary:** box can contain whatever you like.  Noting that you've extended from the `ocodo-svg-modelines` package will help others find it and create their own themes.  I'd also like that.
+
+### Theme Sections
+
+#### Theme
+
+TODO
+
+#### Styles
+
+TODO
+
+#### Rows
+
+TODO
+
+#### Widgets 
+
+TODO
+
+#### Other info
