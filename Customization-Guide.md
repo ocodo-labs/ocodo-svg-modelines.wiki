@@ -1,6 +1,7 @@
 # Table of Contents
 
 - [Simple Style overrides](#simple-style-overrides)
+- [Creating your own theme](#creating-your-own-theme)
 
 ## Simple Style overrides
 
@@ -23,7 +24,7 @@ Any attribute available to a SVG [`tspan`](https://developer.mozilla.org/en-US/d
 
 [![](custom-styles.gif)](custom-styles.gif)
 
-## Modifying a theme
+## Creating your own theme
 
 Of course, you can (and really I encourage you to do this!) completely modify a theme to suit your own tastes.
 
