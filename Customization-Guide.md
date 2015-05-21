@@ -104,7 +104,11 @@ In the example above, we set the `fill` color conditionally, depending on the st
 
 Remember any attribute available to a SVG [`tspan`][tspan] element is usable.
 
-The following example is using a slightly more complex condition.  This style is used to show if the file is saved or not, it also needs to change depending if the modeline is in an active window or not.
+The following example is using a slightly more complex condition.  This style is used to show if the file is saved or not.  It also needs to change for both saved or unsaved, if the modeline is in an active window or not.
+
+We'll use a red color to indicate if the buffer is changed and saveable.  Light red for an active buffer and dark red for an inactive one.
+
+For buffers that aren't changed, we use a green color. A brighter green color for an active buffer and a darker green for an inactive one.
 
 Let's look at the code.
 
@@ -116,14 +120,14 @@ Let's look at the code.
         :fill (if (and 
 
                   ;; If our current buffer has a file name or can be saved...
-                  (or buffer-file-name buffer-offer-save) 
+                  (or buffer-file-name buffer-offer-save)
 
                   ;; and the buffer is changed or modified in some way
                   (buffer-modified-p))
 
             ;; We say that it's dirty...                  
 
-                  (if (smt/window-active-p) ;; so if the window is active...
+                  (if (and (smt/window-active-p) buffer-file-name) ;; so if the window is active...
                       "#FF6060" ;; set the color to a light red.
                       "#763030") ;; but if it's inactive we set the color to a darker red. 
 
@@ -134,6 +138,7 @@ Let's look at the code.
                     "#143519")))) ;; but if it's inactive we set the color to a darker green. 
 
 ```
+
 #### Rows
 
 TODO
