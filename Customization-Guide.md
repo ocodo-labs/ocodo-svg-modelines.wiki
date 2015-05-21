@@ -1,6 +1,6 @@
 # Table of Contents
 
-- [Simple Style overrides](#Simple-Style-overrides)
+- [Simple Style overrides](#simple-style-overrides)
 
 ## Simple Style overrides
 
