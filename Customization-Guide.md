@@ -3,7 +3,7 @@
 - [Simple Style overrides](#simple-style-overrides)
 - [Creating your own theme](#creating-your-own-theme)
     - [Fix the package header](#fix-the-package-header)
-    - [Theme Sections](#theme-Sections)
+    - [Theme Sections](#theme-sections)
         - [Theme](#theme)
         - [Styles](#styles)
         - [Rows](#rows)
