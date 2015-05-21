@@ -59,7 +59,7 @@ Package-Requires: ((svg-mode-line-themes "0") (ocodo-svg-modelines "0"))
 
 Your **Commentary:** box can contain whatever you like.  
 
-Including a note in your `Commentary:` that your theme is extended from (or otherwise built with the help of) the `ocodo-svg-modelines`,  will help others find it and create their own themes.  I'd like that.
+Including a note in your `Commentary:` that your theme is extended from (or otherwise built with the help of) `ocodo-svg-modelines`,  will help others find it and create their own themes.  I'd like that.
 
 ### Theme Sections
 
